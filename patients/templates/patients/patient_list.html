@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Patient Management</h2>
+
+<div class="d-flex justify-content-between mb-3">
+
+    <form method="get" class="d-flex">
+
+        <input
+            type="text"
+            name="q"
+            class="form-control me-2"
+            placeholder="Search patient..."
+            value="{{ query }}"
+        >
+
+        <button class="btn btn-primary">
+            Search
+        </button>
+
+    </form>
+
+    <a href="{% url 'patient_create' %}" class="btn btn-success">
+        Add Patient
+    </a>
+
+</div>
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Phone</th>
+        <th>Actions</th>
+    </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for patient in patients %}
+
+    <tr>
+
+        <td>{{ patient.id }}</td>
+
+        <td>{{ patient.first_name }} {{ patient.last_name }}</td>
+
+        <td>{{ patient.age }}</td>
+
+        <td>{{ patient.get_gender_display }}</td>
+
+        <td>{{ patient.phone }}</td>
+
+        <td>
+
+            <a
+                href="{% url 'patient_update' patient.id %}"
+                class="btn btn-warning btn-sm">
+
+                Edit
+
+            </a>
+
+            <a
+                href="{% url 'patient_delete' patient.id %}"
+                class="btn btn-danger btn-sm">
+
+                Delete
+
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+
+        <td colspan="6" class="text-center">
+            No patients found.
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

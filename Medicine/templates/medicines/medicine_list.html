@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Medicine Management</h2>
+
+<div class="d-flex justify-content-between mb-3">
+
+    <form method="get" class="d-flex">
+
+        <input
+            type="text"
+            name="q"
+            class="form-control me-2"
+            placeholder="Search medicine..."
+            value="{{ query }}"
+        >
+
+        <button class="btn btn-primary">
+            Search
+        </button>
+
+    </form>
+
+    <a href="{% url 'medicine_create' %}" class="btn btn-success">
+        Add Medicine
+    </a>
+
+</div>
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Total Boxes</th>
+            <th>Tablets / Box</th>
+            <th>Box Price</th>
+            <th>Price / Tablet</th>
+            <th>Actions</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for medicine in medicines %}
+
+        <tr>
+
+            <td>{{ medicine.id }}</td>
+
+            <td>{{ medicine.name }}</td>
+
+            <td>{{ medicine.total_boxes }}</td>
+
+            <td>{{ medicine.tablets_per_box }}</td>
+
+            <td>Rs. {{ medicine.box_price }}</td>
+
+            <td>Rs. {{ medicine.price_per_tablet|floatformat:2 }}</td>
+
+            <td>
+
+                <a
+                    href="{% url 'medicine_update' medicine.id %}"
+                    class="btn btn-warning btn-sm">
+
+                    Edit
+
+                </a>
+
+                <a
+                    href="{% url 'medicine_delete' medicine.id %}"
+                    class="btn btn-danger btn-sm">
+
+                    Delete
+
+                </a>
+
+            </td>
+
+        </tr>
+
+    {% empty %}
+
+        <tr>
+
+            <td colspan="7" class="text-center">
+                No medicines found.
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

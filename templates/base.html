@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clinic Management System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="{% url 'patient_list' %}">
+            Clinic System
+        </a>
+        <a class="nav-link" href="{% url 'medicine_list' %}">
+                Medicines
+        </a>
+        
+       
+
+        <div class="navbar-nav">
+
+            {% if user.is_authenticated %}
+
+                <span class="navbar-text me-3">
+                    Welcome, {{ user.username }}
+                </span>
+
+                <form method="post"
+                      action="{% url 'logout' %}"
+                      class="d-inline">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="btn btn-outline-light btn-sm">
+                        Logout
+                    </button>
+
+                </form>
+
+            {% else %}
+
+               
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</nav>
+
+<div class="container mt-5">
+
+    {% block content %}
+
+    {% endblock %}
+
+</div>
+
+</body>
+</html>
