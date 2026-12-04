@@ -6,42 +6,72 @@ from django.contrib.auth.decorators import login_required
 # Create your views here.
 @login_required
 def Medicine_list(request):
-    query=request.GET.get('q')
+    query = request.GET.get('q','')
+
     if query:
-        medicine=Medicine.objects.filter(
+        medicines = Medicine.objects.filter(
             Q(name__icontains=query)
         )
     else:
-        medicine=Medicine.objects.all()
-    return render(request,'medicines/medicine_list.html',{'medicine':medicine})
+        medicines = Medicine.objects.all()
+
+    return render(
+        request,
+        'medicines/medicine_list.html',
+        {
+            'medicines': medicines,
+            'query': query
+        }
+    )
+
 
 @login_required
 def Medicine_create(request):
-    if request.method=='POST':
-        form=MedicineForm(request.POST)
+    if request.method == 'POST':
+        form = MedicineForm(request.POST)
+
         if form.is_valid():
             form.save()
             return redirect('medicine_list')
-
     else:
-        form=MedicineForm()
-        return render(request,'medicines/medicine_form.html',{'form':form})
+        form = MedicineForm()
 
-@login_required   
-def Medicine_update(request,pk):
-    doctor=get_object_or_404(Medicine,pk=pk)
-    if request.method=='POST':
-        form=MedicineForm(request.POST,instance=Medicine)
-        if form.is_valid():
-            form.save()
-            return redirect('medicine_list')
+    return render(
+        request,
+        'medicines/medicine_form.html',
+        {'form': form}
+    )
+
 
 @login_required
-def Medicine_delete(request,pk):
-    medicine=get_object_or_404(Medicine,pk=pk)
+def Medicine_update(request, pk):
+    medicine = get_object_or_404(Medicine, pk=pk)
 
-    if request.method=='POST':
+    if request.method == 'POST':
+        form = MedicineForm(request.POST, instance=medicine)
+
+        if form.is_valid():
+            form.save()
+            return redirect('medicine_list')
+    else:
+        form = MedicineForm(instance=medicine)
+
+    return render(
+        request,
+        'medicines/medicine_form.html',
+        {'form': form}
+    )
+
+@login_required
+def Medicine_delete(request, pk):
+    medicine = get_object_or_404(Medicine, pk=pk)
+
+    if request.method == 'POST':
         medicine.delete()
         return redirect('medicine_list')
-    
-    return render(request,'medicines/medicine.html',{'medicine':medicine})
+
+    return render(
+        request,
+        'medicines/medicine_confirm_delete.html',
+        {'medicine': medicine}
+    )

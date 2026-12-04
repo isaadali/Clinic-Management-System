@@ -7,7 +7,7 @@ from django.contrib.auth.decorators import login_required
 
 @login_required
 def patient_list(request):
-    query = request.GET.get('q')
+    query = request.GET.get('q', '')
 
     if query:
         patients = Patient.objects.filter(

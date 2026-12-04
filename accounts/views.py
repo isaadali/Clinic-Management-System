@@ -15,4 +15,7 @@ def user_login(request):
 
 def user_logout(request):
     logout(request)
-    return render(request,'accounts/login.html')
+    return redirect('login')
+
+def home(request):
+    return redirect('login')
